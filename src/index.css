@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-medical: #0D6E52;
+  --color-medical-hover: #0A5741;
+  --color-medical-soft: #EBF5F2;
+  --color-navy: #0F2744;
+  --color-navy-hover: #173861;
+  --color-canvas: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-line: #E2E8F0;
+  --color-line-subtle: #EEF2F6;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consistent premium interactive control styling */
+@layer components {
+  .ui-card {
+    @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,39,68,0.03)];
+  }
+  .ui-panel {
+    @apply rounded-xl border border-slate-200/90 bg-white;
+  }
+  .ui-input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:border-[#0D6E52] focus:outline-none focus:ring-2 focus:ring-[#0D6E52]/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .ui-select {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 transition-colors duration-150 focus:border-[#0D6E52] focus:outline-none focus:ring-2 focus:ring-[#0D6E52]/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .ui-btn-primary {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#0D6E52] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#0A5741] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E52] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .ui-btn-navy {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#173861] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2744] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .ui-btn-secondary {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F2744] whitespace-nowrap transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E52] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .ui-label {
+    @apply mb-1.5 block text-xs font-medium text-slate-600;
+  }
+  .ui-th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-slate-600 whitespace-nowrap;
+  }
+  .ui-td {
+    @apply px-4 py-3.5 text-sm text-slate-700 align-middle;
+  }
+}
+
+/* Subtle refined scrollbars for wide tables and sidebar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

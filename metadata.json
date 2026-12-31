@@ -1,0 +1,6 @@
+{
+  "name": "AushadhiSetu — UP Pharmacy Compliance & Transparency",
+  "description": "Multi-pharmacy compliance management, medicine stock publication, pharmacist directory, and QR transparency platform for retail medical stores and hospital pharmacies in Uttar Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
